@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Minute Classroom Timer</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+        background:#f4f7fb;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        text-align:center;
+    }
+
+    .container{
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        width:320px;
+    }
+
+    h1{
+        margin-bottom:10px;
+        font-size:28px;
+    }
+
+    #timer{
+        font-size:56px;
+        font-weight:bold;
+        margin:20px 0;
+        color:#2563eb;
+    }
+
+    .message{
+        font-size:18px;
+        color:#444;
+    }
+
+    .expired{
+        color:#d62828;
+        animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Screen Time Timer</h1>
+    <div id="timer">20:00</div>
+    <div class="message" id="message">
+        Please use this site responsibly.
+    </div>
+</div>
+
+<script>
+    let totalSeconds = 20 * 60;
+
+    const timerDisplay = document.getElementById("timer");
+    const messageDisplay = document.getElementById("message");
+
+    const countdown = setInterval(() => {
+
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+
+        timerDisplay.textContent =
+            `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+        totalSeconds--;
+
+        if (totalSeconds < 0) {
+            clearInterval(countdown);
+
+            timerDisplay.textContent = "TIME'S UP!";
+            timerDisplay.classList.add("expired");
+
+            messageDisplay.innerHTML =
+                "⏰ Please take a break from screen time and continue offline.";
+
+            alert("20 minutes are up! Please take a screen break.");
+        }
+
+    }, 1000);
+</script>
+
+</body>
+</html>
